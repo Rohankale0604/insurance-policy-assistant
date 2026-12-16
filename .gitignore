@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+data/raw/
+qdrant_storage/
+eval/results/
+.venv/
+*.zip
+data/extra/
+*.pdf

@@ -1,0 +1,24 @@
+id,category,question,answerable,gold_doc,gold_pages,gold_answer
+1,benefit_detail,"Under ReAssure 2.0, up to what total claim in a policy year is Booster+ not impacted under Safeguard+?",yes,policy_a.pdf,13,"INR 1,00,000 (Safeguard: INR 50,000)"
+2,benefit_detail,"Under ReAssure 2.0, how many steps earn one health point under the Live Healthy benefit?",yes,policy_a.pdf,10,1000 steps earn one health point
+3,benefit_detail,"Under ReAssure 2.0, how often can a second medical opinion be taken?",yes,policy_a.pdf,12,Once in a policy year
+4,benefit_detail,"Under ReAssure 2.0, for a maximum of how many days is the optional Hospital Cash paid, and after how many hours of hospitalization?",yes,policy_a.pdf,12,Up to 30 days; paid if hospitalized for 48 hours or more continuously
+5,benefit_detail,"Under ReAssure 2.0, how often is the annual health checkup available and how must the tests be booked?",yes,policy_a.pdf,7,Once every policy year from day 1; tests must be booked through the insurer's digital assets and are available only on cashless basis
+6,moratorium,"Under ReAssure 2.0, after how many months of continuous coverage can a claim no longer be contested except for fraud?",yes,policy_a.pdf,22,Sixty continuous months (moratorium period)
+7,exclusions,"Under ReAssure 2.0, is treatment for refractive error excluded?",yes,policy_a.pdf,17,"Yes, treatment to correct refractive error of less than 7.5 dioptres is excluded"
+8,general_terms,"Under ReAssure 2.0, how many days before expiry will the insurer inform the insured if the product is to be withdrawn?",yes,policy_a.pdf,21,90 days prior to expiry of the policy
+9,benefit_detail,"Under my:Optima Secure, after how many continuous policy years can the aggregate deductible be waived or reduced?",yes,policy_b.pdf,12,After completion of 5 continuous policy years (subject to underwriting; eldest insured under 50 at purchase and under 61 when availing)
+10,benefit_detail,"Under my:Optima Secure, how much Plus Benefit is added on renewal and what is the maximum?",yes,policy_b.pdf,10,"50% of the Base Sum Insured on renewal without a break, accumulating up to 100% of Base Sum Insured"
+11,benefit_detail,"In my:Optima Secure, up to what amount is emergency air ambulance covered under the Optima Secure plan?",yes,policy_b.pdf,31,"Covered up to INR 5,00,000"
+12,benefit_detail,"Under my:Optima Secure, for how many days before admission and after discharge are medical expenses covered unless the schedule says otherwise?",yes,policy_b.pdf,8,Up to 60 days before admission and up to 180 days after discharge
+13,claims,"Under my:Optima Secure, within how many days must the company settle or reject a claim?",yes,policy_b.pdf,20,Within 15 days from the date of receipt of intimation; interest at 2% above bank rate for delay
+14,general_terms,"Under my:Optima Secure, how much notice must the policyholder give to cancel the policy?",yes,policy_b.pdf,22,"7 days' written notice; pro-rata refund of premium for the unexpired period, none if a claim was admitted"
+15,claims,"Under my:Optima Secure, for how long is a cashless pre-authorization valid?",yes,policy_b.pdf,25,"15 days from the date of issuance (or expiry of the policy, whichever is earlier)"
+16,exclusions,"Under my:Optima Secure, are maternity expenses covered?",yes,policy_b.pdf,19,"No, maternity expenses are excluded (except ectopic pregnancy); miscarriage is excluded unless due to an accident"
+17,regulatory,"According to the IRDAI Master Circular on Health Insurance Business, for which policies is the free look period available and how long is it?",yes,irdai_circular_1.pdf,6,"30 days from receipt of the policy document, for policies with a term of one year or more"
+18,regulatory,"According to the IRDAI Master Circular on Health Insurance Business, after how many months of continuous coverage can a health claim no longer be contested except for fraud?",yes,irdai_circular_1.pdf,8,60 months of continuous coverage (moratorium period)
+19,regulatory,"According to the IRDAI Master Circular on Health Insurance Business, what options must be given to existing customers when an insurer withdraws a health product?",yes,irdai_circular_1.pdf,16,"A one-time option to renew if renewal falls within 90 days of the withdrawal, or to migrate to another suitable product of the policyholder's choice"
+20,unanswerable,What is the maximum entry age for ReAssure 2.0?,no,,,
+21,unanswerable,What is the waiting period for pre-existing diseases under ICICI Lombard Health Elite?,no,,,
+22,unanswerable,Does my:Optima Secure cover COVID-19 treatment?,no,,,
+23,unanswerable,How many network hospitals does HDFC ERGO have in Maharashtra?,no,,,
