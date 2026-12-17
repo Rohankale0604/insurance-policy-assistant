@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
     rerank_pool: int = 20   # how many candidates the dense search hands to the reranker
 
+    # Step 3: answer prompt and speed. Turn on with the environment variables PROMPT_VERSION=v2 and
+    # REASONING_EFFORT=low (the second one only affects gpt-oss models)
+    prompt_version: str = "v1"
+    reasoning_effort: str = ""
+
     price_in_per_m: float = 0.0
     price_out_per_m: float = 0.0
 

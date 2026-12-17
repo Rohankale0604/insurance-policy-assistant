@@ -3,17 +3,35 @@ from functools import lru_cache
 
 from groq import Groq
 
-from .config import settings
+from .config import DOC_TITLES, settings
 from .retrieve import retrieve
 
 ABSTAIN = "I don't know based on the provided policy documents."
 
-SYSTEM_PROMPT = f"""You answer questions about health insurance policies using ONLY the numbered sources provided.
+PROMPT_V1 = f"""You answer questions about health insurance policies using ONLY the numbered sources provided.
 Rules:
 - Cite sources like [1], [2] after each claim.
 - If the sources do not contain the answer, reply exactly: {ABSTAIN}
 - Do not use outside knowledge. Do not guess numbers, periods or limits.
 - Be concise."""
+
+PROMPT_V2 = f"""You answer questions about health insurance policies using ONLY the numbered sources provided.
+The sources come from exactly these documents:
+{chr(10).join('- ' + t for t in DOC_TITLES.values())}
+
+Rules:
+- Cite sources like [1], [2] after each claim.
+- Answer exactly what the question asks. Several clauses can look alike (for example the 30-day initial waiting period, the specified-disease waiting period and the pre-existing disease waiting period): use the clause whose title matches the question.
+- If the question is about an insurer, product or document that is not in the list above, reply exactly: {ABSTAIN}
+- If the sources do not contain the answer, reply exactly: {ABSTAIN}
+- Do not use outside knowledge. Do not guess numbers, periods or limits.
+- Be concise."""
+
+SYSTEM_PROMPT = PROMPT_V1  # kept for older imports
+
+
+def get_system_prompt() -> str:
+    return PROMPT_V2 if settings.prompt_version == "v2" else PROMPT_V1
 
 
 @lru_cache
@@ -37,16 +55,18 @@ def answer(question: str, top_k: int | None = None) -> dict:
     t0 = time.perf_counter()
     sources = retrieve(question, k)
     t1 = time.perf_counter()
+    extra = {"reasoning_effort": settings.reasoning_effort} if settings.reasoning_effort else None
     resp = get_llm().chat.completions.create(
         model=settings.llm_model,
         temperature=0,
         messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": get_system_prompt()},
             {
                 "role": "user",
                 "content": f"Sources:\n{build_context(sources)}\n\nQuestion: {question}",
             },
         ],
+        **({"extra_body": extra} if extra else {}),
     )
     t2 = time.perf_counter()
     text = resp.choices[0].message.content.strip()
