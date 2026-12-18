@@ -1,0 +1,7 @@
+id,category,question,answerable,gold_doc,gold_pages,gold_answer
+18,regulatory,"According to the IRDAI Master Circular on Health Insurance Business, after how many months of continuous coverage can a health claim no longer be contested except for fraud?",yes,irdai_circular_1.pdf,8,60 months of continuous coverage (moratorium period)
+19,regulatory,"According to the IRDAI Master Circular on Health Insurance Business, what options must be given to existing customers when an insurer withdraws a health product?",yes,irdai_circular_1.pdf,16,"A one-time option to renew if renewal falls within 90 days of the withdrawal, or to migrate to another suitable product of the policyholder's choice"
+20,unanswerable,What is the maximum entry age for ReAssure 2.0?,no,,,
+21,unanswerable,What is the waiting period for pre-existing diseases under ICICI Lombard Health Elite?,no,,,
+22,unanswerable,Does my:Optima Secure cover COVID-19 treatment?,no,,,
+23,unanswerable,How many network hospitals does HDFC ERGO have in Maharashtra?,no,,,

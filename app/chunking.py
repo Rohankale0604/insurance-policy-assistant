@@ -16,6 +16,10 @@ PAREN_ID = re.compile(r"^\s*(\d{1,2}\))\s+(\S.*)$")
 SECTION = re.compile(r"^\s*(SECTION\s+[A-Z]\.?)\s*(.*)$")
 CODE_HEAD = re.compile(r"^\s*(?:[a-z]\.\s*)?(\S.{0,100}?Code\s*[\u2013-]?\s*Excl\d{2}.{0,20})$")
 CODE_WRAP = re.compile(r"^\s*(?:[a-z]\.\s*)?(\S.{0,100}?Code\s*[\u2013-]?)\s*$")
+_KEY = r"(?:Exclusions?|Waiting Periods?|Coverage|Covers|Definitions|Terms and Clauses|Terms|Clauses|Claims|Conditions|Benefits)"
+SINGLE_HEAD = re.compile(r"^\s*(\d{1,2})\.\s+((?:(?:[A-Z][A-Za-z&/-]*|and|of|&)\s+){0,4}" + _KEY + r")\s*:?\s*$")
+TITLE_LINE = re.compile(r"^([A-Z][A-Za-z/&-]*(?:\s+(?:of|and|the|for|to|in|[A-Z][A-Za-z/&-]*)){1,4}):?$")
+LIST_START = re.compile(r"^(?:[a-z]|[ivx]{1,4}|\d{1,2})[.)]\s+\S")
 SUB_ITEM_SPLIT = re.compile(r"(?<=\s)(?=(?:[a-h]|[ivx]{1,4})\.\s+[A-Z(])")
 
 
@@ -69,11 +73,14 @@ def heading_label(lines: list[str], i: int):
                     cand = lines[j]
                     if MARKER_ONLY.match(cand):
                         continue
-                    if not NUM_ID.match(cand) and len(cand) < 80:
+                    if not NUM_ID.match(cand) and len(cand) < 80 and cand[:1].isupper():
                         rest, used = cand, (j == i + 1)
                     break
             depth = ident.count(".") + 1 if rx is NUM_ID else 0
             return f"{ident} {_short_title(rest)}".strip(), used, depth
+    m = SINGLE_HEAD.match(line)
+    if m:
+        return f"{m.group(1)}. {m.group(2)}", False, 1
     m = SECTION.match(line)
     if m:
         return f"{m.group(1)} {m.group(2)}".strip()[:90], False, 0
@@ -82,6 +89,9 @@ def heading_label(lines: list[str], i: int):
         if m:
             return m.group(1).strip()[:90], False, 0
         nxt = lines[i + 1] if i + 1 < len(lines) else ""
+        m = TITLE_LINE.match(line)
+        if m and len(line) <= 50 and LIST_START.match(nxt):
+            return m.group(1), False, 0
         m = CODE_WRAP.match(line)
         if m and re.match(r"^Excl\d{2}\b", nxt):
             return f"{m.group(1).strip()} {nxt.split()[0]}"[:90], True, 0
@@ -146,10 +156,12 @@ def section_chunks(doc_title: str, pages: list[tuple[int, list[str]]], max_chars
         if depth:
             stack = {d: l for d, l in stack.items() if d < depth}
             stack[depth] = label
-            return " > ".join(stack[d] for d in sorted(stack))[:140]
+            return " > ".join(stack[d] for d in sorted(stack))[:220]
         if label.startswith("SECTION"):
-            stack = {}
-        return label[:140]
+            stack = {0: label}
+            return label[:220]
+        prefix = " > ".join(stack[d] for d in sorted(stack))
+        return (f"{prefix} > {label}" if prefix else label)[:220]
 
     for page_no, raw in pages:
         lines = clean_lines(raw, boiler)
@@ -185,7 +197,7 @@ def section_chunks(doc_title: str, pages: list[tuple[int, list[str]]], max_chars
                     carry_labels.append(u["label"].split(" > ")[-1])
                 continue
             label = _join_labels(carry_labels, u["label"], u.get("continued", False))
-            merged.append({"label": label[:160], "text": text})
+            merged.append({"label": label[:240], "text": text})
             carry_lines, carry_labels = [], []
         if carry_lines:
             merged.append({"label": current_label, "text": " ".join(carry_lines)})
