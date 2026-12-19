@@ -1,0 +1,17 @@
+{
+  "policy_a.pdf": {
+    "title": "Niva Bupa ReAssure 2.0 policy wording",
+    "url": "https://transactions.nivabupa.com/pages/doc/policy_wording/ReAssure-2.0-Policy-Wording.pdf",
+    "sha256": "bd00c98a432db2c343736278f2c9c787608a036f6ff4eff406ca920286999e0f"
+  },
+  "policy_b.pdf": {
+    "title": "HDFC ERGO my:Optima Secure policy wording (copy hosted by Policybazaar)",
+    "url": "https://healthstatic.policybazaar.com/health-insurance/Insurer_Document/HDFC/optima-secure-revision-pw%20(1).pdf",
+    "sha256": "fcbec2b87a2507cdff2f238d29dfc8b2783c8b1f7d4074ab8b16d3aaa09b58a6"
+  },
+  "irdai_circular_1.pdf": {
+    "title": "IRDAI Master Circular on Health Insurance Business, 29 May 2024 (third-party copy)",
+    "url": "https://mail.caalley.com/irda24/Master_Circular_on_Health_Insurance_Business_29052024.pdf",
+    "sha256": "5a5f03003e1bfd51e0bdb272c6d7c5d2e24c8e95cc8db3b0c77ed95088eaf078"
+  }
+}

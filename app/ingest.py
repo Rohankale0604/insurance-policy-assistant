@@ -15,11 +15,11 @@ except ImportError:  # older PyMuPDF
     import fitz
 
 from fastembed import TextEmbedding
-from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 
 from .chunking import section_chunks
 from .config import DOC_TITLES, settings
+from .retrieve import make_client
 
 
 def chunk_text(text: str, size: int, overlap: int) -> list[str]:
@@ -80,7 +80,7 @@ def main() -> None:
     embedder = TextEmbedding(model_name=settings.embed_model)
     vectors = [v.tolist() for v in embedder.embed([r["text"] for r in records])]
 
-    client = QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key or None, timeout=120)
+    client = make_client()
     if client.collection_exists(a.collection):
         client.delete_collection(a.collection)
     client.create_collection(
@@ -97,6 +97,7 @@ def main() -> None:
     ]
     for i in range(0, len(points), 256):
         client.upsert(collection_name=a.collection, points=points[i : i + 256])
+    client.close()
     print(f"Done. {len(points)} points in '{a.collection}' (chunker: {a.chunker}).")
 
 

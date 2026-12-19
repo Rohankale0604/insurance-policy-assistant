@@ -8,3 +8,4 @@ eval/results/
 *.zip
 data/extra/
 *.pdf
+qdrant_local/

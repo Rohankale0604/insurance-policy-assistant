@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 
 from fastembed import TextEmbedding
@@ -11,9 +12,17 @@ def get_embedder() -> TextEmbedding:
     return TextEmbedding(model_name=settings.embed_model)
 
 
+def make_client() -> QdrantClient:
+    """Embedded Qdrant (a folder on disk, no server) if QDRANT_PATH is set, otherwise the Docker server."""
+    path = os.getenv("QDRANT_PATH", "")
+    if path:
+        return QdrantClient(path=path)
+    return QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key or None, timeout=120)
+
+
 @lru_cache
 def get_client() -> QdrantClient:
-    return QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key or None, timeout=120)
+    return make_client()
 
 
 @lru_cache
