@@ -1,26 +1,19 @@
+---
+title: Insurance Policy Assistant
+emoji: 🛡️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Insurance Policy Assistant
 
-RAG service over public health-insurance policy wordings and regulator circulars. Answers with citations and abstains when the documents do not support an answer. Built to be **measured**: labeled eval set, latency and cost tracking, CI eval gate, deployed demo.
+Question answering over Indian health-insurance policy documents (Niva Bupa ReAssure 2.0, HDFC ERGO my:Optima Secure) and the IRDAI Master Circular on Health Insurance Business. Answers cite the source passages and the assistant refuses questions the documents cannot answer.
 
-## Results (fill from your own runs)
-| Version | hit@5 | correctness | faithfulness | p50 ms | p95 ms | $/query |
-|---|---|---|---|---|---|---|
-| Baseline (dense only) | [X] | [X] | [X] | [X] | [X] | [X] |
-| + hybrid search | | | | | | |
-| + reranker | | | | | | |
-| + cache | | | | | | |
+Stack: Python, FastAPI, Qdrant (embedded), fastembed (bge-small embeddings, MiniLM cross-encoder reranker), Groq (gpt-oss-120b), Docker.
 
-## Quick start
-1. `cp .env.example .env` and add a free Groq API key
-2. `docker compose up -d` (Qdrant)
-3. `pip install -r requirements.txt`
-4. Put policy PDFs in `data/raw/` (not committed; see sources below)
-5. `python -m app.ingest`
-6. `uvicorn app.main:app --reload`  then open http://localhost:8000/docs
-7. `python -m eval.run_eval --tag baseline --judge`
+Evaluation results, design notes and failure analysis: coming soon.
 
-## Sources
-[List each document and link to the insurer / IRDAI page]
-
-## Design decisions / failure analysis / limitations
-[Write after Week 2]
+The source PDFs are not stored in this repository. `docs_manifest.json` lists where they are downloaded from and their SHA-256 hashes.

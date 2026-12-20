@@ -1,0 +1,10 @@
+.venv
+.git
+.env
+data
+eval
+qdrant_local
+qdrant_storage
+__pycache__
+*.pyc
+*.zip
