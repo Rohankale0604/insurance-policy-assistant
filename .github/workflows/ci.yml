@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Download documents and build the search index
+        env:
+          QDRANT_PATH: qdrant_ci
+        run: |
+          python -m app.fetch_docs --out data/raw
+          python -m app.ingest --chunker sections --collection policies_v3
+      - name: Retrieval quality gate
+        env:
+          QDRANT_PATH: qdrant_ci
+          COLLECTION: policies_v3
+          RERANK: "true"
+          RERANK_POOL: "20"
+        run: python -m eval.gate --min-hit5 0.95 --min-mrr 0.85
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t policy-assistant .
+      - name: Smoke test (invalid LLM key on purpose, so the search-only fallback must work)
+        run: |
+          docker run -d --name pa -p 7860:7860 -e GROQ_API_KEY=invalid policy-assistant
+          for i in $(seq 1 60); do curl -sf http://localhost:7860/health && break || sleep 2; done
+          curl -sf -X POST http://localhost:7860/ask \
+            -H 'Content-Type: application/json' \
+            -d '{"question":"What is the waiting period for pre-existing diseases under ReAssure 2.0?","top_k":5}' | tee out.json
+          python3 -c "import json; d=json.load(open('out.json')); assert d['degraded'] and d['sources'], d; print('smoke test ok')"
+          docker logs pa | tail -5
