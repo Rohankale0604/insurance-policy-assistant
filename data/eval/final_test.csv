@@ -1,0 +1,25 @@
+id,category,question,answerable,gold_doc,gold_pages,gold_answer
+1,clause_confusion,"Under ReAssure 2.0, after what waiting period are cancer claims covered?",yes,policy_a.pdf,15,After a 30-day waiting period (cancer is exempt from the 24-month specified-disease waiting period)
+2,exclusions,"Under ReAssure 2.0, is IVF treatment covered?",yes,policy_a.pdf,17,"No. Sterility and infertility expenses, including IVF, are excluded"
+3,exclusions,"Under ReAssure 2.0, is treatment for alcoholism covered?",yes,policy_a.pdf,17,"No. Treatment for alcoholism, drug or substance abuse or any addictive condition is excluded"
+4,claims,"Under ReAssure 2.0, within how many hours is the final discharge authorization processed?",yes,policy_a.pdf,26,Within three hours from receipt of the final documents; any extra hospital charge from a delay is borne by the insurer
+5,benefit_detail,"Under ReAssure 2.0, up to what amount is ICU admission paid, whichever room type is chosen?",yes,policy_a.pdf,14,Up to the Base Sum Insured
+6,exclusions,"Under ReAssure 2.0, is an injury from professional scuba diving covered?",yes,policy_a.pdf,16,No. Treatment due to participating as a professional in hazardous or adventure sports such as scuba diving is excluded
+7,benefit_detail,"Under ReAssure 2.0, when are the organ donor's hospitalization expenses paid?",yes,policy_a.pdf,7,Only when the insured's own hospitalization claim is paid
+8,claims,"Under ReAssure 2.0, what interest is payable if a claim payment is delayed?",yes,policy_a.pdf,22,"Interest at 2% above the bank rate, from the date of receipt of claim intimation until payment"
+9,exclusions,"Under my:Optima Secure, is cosmetic surgery covered?",yes,policy_b.pdf,19,"Generally no. Cosmetic or plastic surgery is excluded unless it is reconstruction after an accident, burns or cancer, or medically necessary and certified"
+10,benefit_detail,"Under my:Optima Secure, is inpatient dental treatment covered?",yes,policy_b.pdf,7,"Yes, when the inpatient dental treatment is necessitated by disease or injury"
+11,benefit_detail,"Under my:Optima Secure, can home health care be claimed on a reimbursement basis?",yes,policy_b.pdf,8,No. Home health care is not available on reimbursement basis; it needs pre-authorization
+12,benefit_detail,"Under my:Optima Secure, after how many hours of hospitalization is Daily Cash for Shared Room paid?",yes,policy_b.pdf,10,When hospitalization in shared accommodation in a network hospital exceeds 48 consecutive hours
+13,benefit_detail,"Under my:Optima Secure, from when is the preventive health check-up benefit available?",yes,policy_b.pdf,16,Every policy year after completion of the first policy year
+14,general_terms,"Under my:Optima Secure, what is the maximum underwriting loading on the premium?",yes,policy_b.pdf,24,Not more than 100% for each condition and a total of 150% for each insured person
+15,general_terms,"Under my:Optima Secure, within how many days must a counter offer on loading be accepted?",yes,policy_b.pdf,24,"Within 15 days of receiving the counter offer letter, otherwise the application is cancelled and premium refunded"
+16,general_terms,"Under my:Optima Secure, in which territory does the base policy provide coverage?",yes,policy_b.pdf,24,Throughout India (with exceptions only for specific global and e-opinion covers)
+17,regulatory,"According to the IRDAI Master Circular on Health Insurance Business, who must approve before a claim can be repudiated?",yes,irdai_circular_1.pdf,9,The Product Management Committee or the three-member Claims Review Committee
+18,regulatory,"According to the IRDAI Master Circular on Health Insurance Business, how much notice must a policyholder give to cancel an indemnity health policy?",yes,irdai_circular_1.pdf,6,7 days' notice in writing
+19,regulatory,"According to the IRDAI Master Circular on Health Insurance Business, what grace periods apply to premium payment?",yes,irdai_circular_1.pdf,7,"15 days for monthly instalments and 30 days for quarterly, half-yearly or annual payment"
+20,unanswerable,What is the maximum entry age for my:Optima Secure?,no,,,
+21,unanswerable,What is the range of sum insured options offered by Care Supreme?,no,,,
+22,unanswerable,Which hospitals in Mumbai are in the cashless network of ReAssure 2.0?,no,,,
+23,unanswerable,What is the claim settlement ratio of Niva Bupa?,no,,,
+24,unanswerable,What is the ambulance cover limit under Bajaj Allianz Health Guard?,no,,,

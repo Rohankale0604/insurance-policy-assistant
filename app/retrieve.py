@@ -7,8 +7,17 @@ from qdrant_client import QdrantClient
 from .config import settings
 
 
+def _threads():
+    """Optional cap on ONNX threads (ONNX_THREADS=1 helps on hosts with a fraction of a CPU)."""
+    v = os.getenv("ONNX_THREADS", "")
+    return int(v) if v.isdigit() and int(v) > 0 else None
+
+
 @lru_cache
 def get_embedder() -> TextEmbedding:
+    t = _threads()
+    if t:
+        return TextEmbedding(model_name=settings.embed_model, threads=t)
     return TextEmbedding(model_name=settings.embed_model)
 
 
@@ -29,6 +38,9 @@ def get_client() -> QdrantClient:
 def get_reranker():
     from fastembed.rerank.cross_encoder import TextCrossEncoder
 
+    t = _threads()
+    if t:
+        return TextCrossEncoder(model_name=settings.rerank_model, threads=t)
     return TextCrossEncoder(model_name=settings.rerank_model)
 
 
