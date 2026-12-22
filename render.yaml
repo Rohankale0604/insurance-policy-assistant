@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: insurance-policy-assistant
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: RERANK
+        value: "true"
+      - key: RERANK_POOL
+        value: "10"
+      - key: ONNX_THREADS
+        value: "1"
+      - key: WEB_CONCURRENCY
+        value: "1"
