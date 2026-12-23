@@ -22,6 +22,17 @@ Page-level hit@5 / MRR, no LLM involved.
 
 With a pool of 10, the v3 index missed one held-out question (hit@5 0.947), so the default pool is 20.
 
+### Frozen final set (written once, not tuned on)
+24 questions (19 answerable, 5 unanswerable), run once at the end. Page-level search quality:
+
+| System | hit@1 | hit@5 | MRR |
+|---|---|---|---|
+| Fixed-size chunks, vector search | 0.368 | 0.789 | 0.538 |
+| Current: clause-aware v3 chunks + reranker (pool 20) | 0.737 | 0.895 | 0.798 |
+
+Median question time for the current system on this run: 2.1 s (search 1.4 s, LLM 0.7 s), p95 2.8 s, about $0.00026 per question at list price.
+\* One baseline answer could not be graded because the judge model returned malformed JSON; it is counted as not correct, so the baseline is 14 to 15 of 19. The baseline's LLM step took about 7 s in its run against 0.7 s for the current system, which I could not explain (token use was similar), so I do not claim a latency improvement from it.
+
 ### End-to-end answers (LLM-judged)
 | System | Set | Correct answers | Unanswerable refused |
 |---|---|---|---|
@@ -29,8 +40,8 @@ With a pool of 10, the v3 index missed one held-out question (hit@5 0.947), so t
 | Clause-aware chunks | tuning | 19 / 22 (86%) | 4 / 4 |
 | Fixed chunks, vector search | held-out | 15 / 19 (79%) | 3 / 4 |
 | v3 chunks + reranker | held-out | 18 / 19 (95%) | 4 / 4 |
-| **Frozen final set: baseline** | final | [X] / 19 | [X] / 5 |
-| **Frozen final set: current system** | final | [X] / 19 | [X] / 5 |
+| **Frozen final set: baseline** | final | 14 / 19 (74%) * | 4 / 5 |
+| **Frozen final set: current system** | final | 18 / 19 (95%) | 5 / 5 |
 
 Caveats: the judge model differed between rows (gpt-oss-120b for the first three, gpt-oss-20b for the fourth), and the held-out v3 run mixed a pool of 10 (first 17 questions) and 20 (last 6). The frozen-set rows use one judge for both systems. Sets are small, so one question moves a score by about 5 points.
 
@@ -42,6 +53,8 @@ Latency and cost: with a pool of 10, a median question takes about 1.6 s (search
 3. **Detached headings in two-column PDFs.** A clause number and its title arrived far apart in the text stream, burying the withdrawal clause in an unrelated chunk. Fix: bare-title detection.
 4. **Wrong clause.** The model answered a "30-day initial wait" question with the 24-month specified-disease wait. Reranking and cleaner chunks reduced this; prompt v2 (clause-matching rule) is implemented but not enabled because it showed no measured gain.
 5. **Evaluation bugs.** Page numbers read as floats (hit@5 showed 0.0), an over-strict judge, and a free-tier daily request cap. Fixes: text-typed CSV reading, a judge prompt that tolerates omitted minor conditions, and a retrieval-only mode that needs no LLM calls.
+
+6. **Misses on the frozen set.** (a) "Is inpatient dental treatment covered?": the answer is one short item inside a larger chunk, and neither vector search nor the reranker surfaced it, so the assistant wrongly said it did not know. Planned fix: hybrid keyword + vector search. (b) "Within how many hours is the final discharge authorization processed?" counts as a page-level miss because the top result was the IRDAI circular, which states the same three-hour rule, while the answer key pointed to the policy page. The answer was correct, which shows a limit of page-level metrics.
 
 ## How it works
 ```
